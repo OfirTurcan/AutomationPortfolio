@@ -1,6 +1,6 @@
 {
   "slug": "fixio",
-  "title_en": "Fixio",
+  "title_en": "FixioAI",
   "title_he": "פיקסיו",
   "tagline_en": "AI-powered contractor platform for onboarding, tenders, field ops, and smarter customer-contractor matching.",
   "tagline_he": "פלטפורמת AI לניהול קבלנים — onboarding, מכרזים, תפעול שטח והתאמה חכמה בין לקוח לקבלן.",
@@ -30,7 +30,10 @@
   "featured": true,
   "order": 1,
   "thumbnail": "/assets/initial_load.webp",
-  "gallery": ["/assets/initial_load.webp", "/assets/missing_validation.png"],
+  "gallery": [
+    "/assets/initial_load.webp",
+    "/assets/missing_validation.png"
+  ],
   "highlights_en": [
     "Hebrew-first multilingual UX with RTL/LTR support.",
     "Structured contractor onboarding with document collection.",
