@@ -101,6 +101,8 @@ collections:
         fields:
           - { label: Google Analytics 4 measurement ID, name: ga4_id, widget: string, required: false, hint: "e.g. G-XXXXXXXXXX. Leave empty for none. When an ID is set, first-time visitors see a small consent bar and the tool loads only after they allow measurement. Also update the measurement description below and the privacy policy." }
           - { label: Microsoft Clarity project ID, name: clarity_id, widget: string, required: false, hint: "Leave empty for none. Same consent rules as Google Analytics." }
+          - { label: PostHog project API key, name: posthog_key, widget: string, required: false, hint: "Starts with phc_. Leave empty to turn PostHog off. Same consent rules as Google Analytics." }
+          - { label: PostHog API host, name: posthog_host, widget: string, required: false, hint: "https://eu.i.posthog.com for an EU project, https://us.i.posthog.com for US." }
           - { label: "Panel title (HE)", name: ck_title_he, widget: string }
           - { label: "Panel title (EN)", name: ck_title_en, widget: string }
           - { label: "Panel intro (HE)", name: ck_intro_he, widget: text }

@@ -1,6 +1,6 @@
 // Cookie consent: stores the visitor's choice, opens the preferences panel, shows the
 // first-visit bar only when a measurement tool is configured, and loads Google Analytics 4
-// / Microsoft Clarity only after "measurement" is allowed. See CookieConsent.astro.
+// / Microsoft Clarity / PostHog only after "measurement" is allowed. See CookieConsent.astro.
 
 const KEY = "cookie-consent";
 const VERSION = 1;
@@ -31,9 +31,19 @@ function write(c: Omit<Consent, "v" | "ts">): Consent {
 
 let loaded = false;
 
-function loadAnalytics(ga4?: string, clarity?: string) {
+function loadAnalytics(ga4?: string, clarity?: string, phKey?: string, phHost?: string) {
   if (loaded) return;
   loaded = true;
+  if (phKey) {
+    // Loaded on demand (separate chunk), so visitors without consent never download it.
+    import("posthog-js").then(({ default: posthog }) => {
+      posthog.init(phKey, {
+        api_host: phHost || "https://eu.i.posthog.com",
+        person_profiles: "identified_only",
+        session_recording: { maskAllInputs: true },
+      });
+    });
+  }
   if (ga4) {
     const s = document.createElement("script");
     s.async = true;
@@ -67,10 +77,16 @@ function clearAnalyticsCookies() {
   const parts = location.hostname.split(".");
   const domains = ["", ...parts.map((_, i) => "." + parts.slice(i).join(".")).slice(0, -1)];
   for (const name of names) {
-    if (!/^(_ga|_gid|_gat|_clck|_clsk|CLID|MUID)/.test(name)) continue;
+    if (!/^(_ga|_gid|_gat|_clck|_clsk|CLID|MUID|ph_)/.test(name)) continue;
     for (const d of domains) {
       document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d ? `; domain=${d}` : ""}`;
     }
+  }
+  // PostHog also keeps its identifier in local/session storage.
+  for (const store of [localStorage, sessionStorage]) {
+    try {
+      for (const k of Object.keys(store)) if (/^ph_|posthog/i.test(k)) store.removeItem(k);
+    } catch {}
   }
 }
 
@@ -81,13 +97,15 @@ export function initCookieConsent() {
 
   const ga4 = dlg.dataset.ga4;
   const clarity = dlg.dataset.clarity;
-  const hasTools = Boolean(ga4 || clarity);
+  const phKey = dlg.dataset.phKey;
+  const phHost = dlg.dataset.phHost;
+  const hasTools = Boolean(ga4 || clarity || phKey);
   const box = (name: string) => dlg.querySelector<HTMLInputElement>(`input[name="${name}"]`)!;
   const agree = dlg.querySelector<HTMLInputElement>("#ck-agree")!;
   const acceptAll = dlg.querySelector<HTMLButtonElement>('[data-ck="all"]')!;
 
   const apply = (c: Consent) => {
-    if (c.analytics && hasTools) loadAnalytics(ga4, clarity);
+    if (c.analytics && hasTools) loadAnalytics(ga4, clarity, phKey, phHost);
   };
 
   const save = (analytics: boolean, marketing: boolean) => {
