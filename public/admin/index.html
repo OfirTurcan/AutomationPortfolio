@@ -9,7 +9,13 @@
     <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
   </head>
   <body>
-    <!-- Decap CMS (the maintained Netlify CMS successor) loaded from CDN. -->
-    <script src="https://unpkg.com/decap-cms@^3.8.0/dist/decap-cms.js"></script>
+    <!-- Decap CMS (the maintained Netlify CMS successor) loaded from CDN.
+         Pinned to an exact version with an integrity hash: the browser refuses the file if it
+         was changed. To upgrade, change the version and recompute the sha384 hash. -->
+    <script
+      src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"
+      integrity="sha384-Vu0vdYOBhK+2KywHCtNZ9sCqpzkwx358AT6pCSg8om/clLoDzpWYF41jrtEk/WMM"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>

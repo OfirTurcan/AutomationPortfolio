@@ -1,7 +1,7 @@
 // Step 2 of the Decap GitHub OAuth flow.
 // GitHub redirects here with ?code&state; we exchange the code for a token
 // and post it back to the CMS window.
-import { getClient, originOf, renderCallback } from "./oauth-client.mjs";
+import { CALLBACK_HEADERS, getClient, originOf, renderCallback } from "./oauth-client.mjs";
 
 function readCookie(header, name) {
   if (!header) return null;
@@ -20,9 +20,9 @@ export async function handler(event) {
     return html(renderCallback("error", "Missing authorization code."));
   }
 
-  // CSRF: state from the URL must match the cookie set in /auth.
-  const cookieState = readCookie(event.headers.cookie, "nf_oauth_state");
-  if (cookieState && state && cookieState !== state) {
+  // CSRF: state from the URL must match the cookie set in /auth. Both are required.
+  const cookieState = readCookie((event.headers || {}).cookie, "nf_oauth_state");
+  if (!cookieState || !state || cookieState !== state) {
     return html(renderCallback("error", "Invalid OAuth state."));
   }
 
@@ -41,7 +41,7 @@ export async function handler(event) {
 }
 
 function html(body, clearCookie = false) {
-  const headers = { "Content-Type": "text/html", "Cache-Control": "no-store" };
+  const headers = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...CALLBACK_HEADERS };
   if (clearCookie) {
     headers["Set-Cookie"] = "nf_oauth_state=; HttpOnly; Path=/; SameSite=Lax; Secure; Max-Age=0";
   }

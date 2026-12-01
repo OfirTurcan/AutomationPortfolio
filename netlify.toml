@@ -17,3 +17,13 @@
   from = "/callback"
   to = "/.netlify/functions/callback"
   status = 200
+
+# Basic security headers for every page: no framing by other sites (protects /admin from
+# clickjacking), no MIME sniffing, and only the origin is sent as referrer to other sites.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

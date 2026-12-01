@@ -11,7 +11,7 @@ export async function handler(event) {
 
     const authorizationUri = client.authorizeURL({
       redirect_uri: redirectUri,
-      scope: "repo,user", // repo => commit content; user => identity
+      scope: "public_repo,user", // public_repo => commit to the (public) site repo; user => identity
       state,
     });
 
