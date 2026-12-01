@@ -4,7 +4,7 @@
   functions = "netlify/functions"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
 
 # Friendly routes for the Decap GitHub OAuth handshake.
 # Decap calls `<base_url>/auth`; GitHub returns to `<base_url>/callback`.
