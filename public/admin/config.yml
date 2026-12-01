@@ -5,8 +5,8 @@ backend:
   repo: OfirTurcan/AutomationPortfolio
   branch: main
   # OAuth handled by the bundled Netlify Functions (/auth, /callback).
-  # `base_url` MUST be your live Netlify site origin (no trailing slash).
-  base_url: https://ofir-turcan-portfolio.netlify.app
+  # `base_url` MUST be the live site origin (no trailing slash).
+  base_url: https://syncmoto.o-turcan.com
   auth_endpoint: auth
 
 # Lets you edit locally with `npx decap-server` (no GitHub login needed in dev).

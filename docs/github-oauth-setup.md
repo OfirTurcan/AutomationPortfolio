@@ -8,7 +8,7 @@ Functions already in this repo (`netlify/functions/auth.mjs` and `callback.mjs`)
 backend, no third-party OAuth service. You just need to create a GitHub **OAuth App** and give
 its credentials to Netlify.
 
-> Live site origin used throughout: **`https://ofir-turcan-portfolio.netlify.app`**
+> Live site origin used throughout: **`https://syncmoto.o-turcan.com`**
 > If your final domain changes, replace it everywhere below **and** in
 > `public/admin/config.yml` (`base_url`) and `astro.config.mjs` (`site`).
 
@@ -34,8 +34,8 @@ its credentials to Netlify.
    | Field | Value |
    |---|---|
    | **Application name** | `Ofir Turcan Portfolio CMS` (any name) |
-   | **Homepage URL** | `https://ofir-turcan-portfolio.netlify.app` |
-   | **Authorization callback URL** | `https://ofir-turcan-portfolio.netlify.app/callback` |
+   | **Homepage URL** | `https://syncmoto.o-turcan.com` |
+   | **Authorization callback URL** | `https://syncmoto.o-turcan.com/callback` |
 
    > The callback URL must match **exactly**: `https://` scheme, no trailing slash, and the path
    > is a single `/callback`. A mismatch is the #1 cause of login failures.
@@ -80,7 +80,7 @@ These are committed and should already be correct — verify if you changed the 
     name: github
     repo: OfirTurcan/AutomationPortfolio
     branch: main
-    base_url: https://ofir-turcan-portfolio.netlify.app   # = your live origin
+    base_url: https://syncmoto.o-turcan.com   # = your live origin
     auth_endpoint: auth
   ```
 - `netlify.toml` maps the friendly routes to the functions:
@@ -94,13 +94,13 @@ These are committed and should already be correct — verify if you changed the 
     to = "/.netlify/functions/callback"
     status = 200
   ```
-- `astro.config.mjs` → `site: "https://ofir-turcan-portfolio.netlify.app"`.
+- `astro.config.mjs` → `site: "https://syncmoto.o-turcan.com"`.
 
 ---
 
 ## 5. Test the login flow
 
-1. Open **https://ofir-turcan-portfolio.netlify.app/admin**.
+1. Open **https://syncmoto.o-turcan.com/admin**.
 2. Click **Login with GitHub**. A popup opens.
 3. What happens under the hood:
    - Decap opens `…/auth` → the `auth` function redirects you to GitHub's consent screen.
