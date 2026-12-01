@@ -157,11 +157,11 @@ body::before {
 }
 
 /* ============================================================
-   Light hero band (home page). Uses the site's light tokens; only adds a soft
+   Light decorative band (home hero + privacy page). Uses the site's light tokens; only adds a soft
    blue/cyan wash and a faint grid so it still reads as a "tech" band.
    Light chosen over dark for legibility on phones in bright daylight.
    ============================================================ */
-.hero-light {
+.light-band {
   /* Darker cyan than the page token so small text and the headline gradient
      keep readable contrast on the light background (≥4.5:1 for small text). */
   --color-cyan: #0a7f89;
@@ -170,7 +170,7 @@ body::before {
   background: var(--color-bg);
   color: var(--color-text);
 }
-.hero-light::before {
+.light-band::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -181,11 +181,11 @@ body::before {
     radial-gradient(900px 600px at 50% 125%, rgba(20, 58, 143, 0.08), transparent 60%);
   pointer-events: none;
 }
-.hero-light .buzz-layer {
+.light-band .buzz-layer {
   /* Floating keywords are decoration; on light they'd compete with the headline. */
   opacity: 0.45;
 }
-.hero-light::after {
+.light-band::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -817,7 +817,7 @@ section[id] {
 }
 
 /* ============================================================
-   Privacy policy page (dark, neon "futuristic" treatment)
+   Privacy policy page (light band, futuristic cards)
    ============================================================ */
 .priv-page {
   min-height: 100dvh;
@@ -1945,8 +1945,8 @@ html[dir="rtl"] .cf-ltr {
 }
 .a11y-contrast .theme-dark::before,
 .a11y-contrast .theme-dark::after,
-.a11y-contrast .hero-light::before,
-.a11y-contrast .hero-light::after {
+.a11y-contrast .light-band::before,
+.a11y-contrast .light-band::after {
   display: none !important;
 }
 

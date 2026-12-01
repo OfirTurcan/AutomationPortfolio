@@ -25,10 +25,10 @@ const adminIndex = {
   },
 };
 
-// Static output — deployed to Netlify. Update `site` to your final Netlify URL
+// Static output — deployed to Netlify. `site` is the live origin (custom domain)
 // so absolute URLs (sitemap, social meta) resolve correctly.
 export default defineConfig({
-  site: "https://ofir-turcan-portfolio.netlify.app",
+  site: "https://syncmoto.o-turcan.com",
   vite: {
     plugins: [tailwindcss(), adminIndex],
   },
